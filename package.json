@@ -1,0 +1,27 @@
+{
+  "name": "sevapath",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SevaPath – trusted public-service navigation agent for Indian citizens (hackathon prototype)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build.mjs",
+    "test": "tsx tests/flow.test.ts && tsx tests/status.test.ts && tsx tests/lifeEvents.test.ts && tsx tests/qa.test.ts && tsx tests/grievance.test.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.28.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-icons": "^5.5.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.6.0",
+    "zod": "^3.25.0"
+  }
+}

@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Manrope", "Segoe UI", ui-sans-serif, system-ui, -apple-system, "Noto Sans", "Noto Sans Devanagari",
+    "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Malayalam", "Nirmala UI", sans-serif;
+
+  --color-navy-950: #06122a;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #12294d;
+  --color-navy-700: #1c3a66;
+  --color-navy-600: #2b4f85;
+  --color-navy-100: #e3e9f3;
+  --color-navy-50: #f1f4f9;
+
+  --color-paper: #faf8f4;
+  --color-surface: #f3f1ec;
+  --color-line: #e6e1d6;
+  --color-ink: #1b2433;
+  --color-muted: #5b6474;
+
+  --color-brand: #0f766e;
+  --color-brand-soft: #e6f4f1;
+  --color-action: #e8590c;
+  --color-action-dark: #c2410c;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-lift: 0 4px 12px rgb(16 24 40 / 0.08), 0 2px 4px rgb(16 24 40 / 0.04);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    @apply text-navy-900 tracking-tight;
+    line-height: 1.25;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: #fde2cf;
+  }
+}
+
+/* ───── Accessibility modes ───── */
+html.a11y-large { font-size: 118%; }
+
+html.a11y-contrast body { background: #ffffff; color: #000000; }
+html.a11y-contrast .text-muted,
+html.a11y-contrast .text-slate-500,
+html.a11y-contrast .text-slate-600 { color: #1a1a1a !important; }
+html.a11y-contrast .border-line { border-color: #3a3a3a !important; }
+html.a11y-contrast .bg-surface,
+html.a11y-contrast .bg-paper { background: #ffffff !important; }
+html.a11y-contrast a { text-decoration: underline; }
+html.a11y-contrast .card { border-width: 2px; border-color: #000 !important; box-shadow: none; }
+
+html.low-bw [data-decorative] { display: none !important; }
+html.low-bw *, html.low-bw *::before, html.low-bw *::after { animation: none !important; transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ───── Components ───── */
+@layer components {
+  .card {
+    @apply bg-white border border-line rounded-[var(--radius-card)];
+    box-shadow: var(--shadow-card);
+  }
+  .card-hover {
+    @apply transition duration-200;
+  }
+  .card-hover:hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-1px);
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-wider text-brand;
+  }
+  .skeleton {
+    @apply rounded-lg bg-surface;
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.3s infinite;
+  }
+  .fade-in {
+    animation: fadeIn 0.25s ease-out both;
+  }
+}
+
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes pulseDot { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.typing-dot { animation: pulseDot 1s infinite; }
+
+/* ───── Print (checklists and guides → "Save as PDF") ───── */
+@media print {
+  .no-print, header, footer, nav { display: none !important; }
+  body { background: #fff; font-size: 11pt; }
+  .card { box-shadow: none; border-color: #999; break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; word-break: break-all; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }
